@@ -1,84 +1,97 @@
-<div align="center">
-  <br />
-    <img src="https://i.postimg.cc/xnTr6TCb/ResumeAI.png" alt="Project Banner">
-  <br />
-  <br />
+# ResumeAI – AI-Powered Resume Builder
 
-  <div>
-    <img src="https://img.shields.io/badge/-Next_JS-black?style=for-the-badge&logoColor=white&logo=nextdotjs&color=393D72" alt="nextjs" />
-    <img src="https://img.shields.io/badge/-MongoDB-black?style=for-the-badge&logoColor=white&logo=mongodb&color=1FAD58" alt="mongodb" />
-    <img src="https://img.shields.io/badge/-Tailwind_CSS-black?style=for-the-badge&logoColor=white&logo=tailwindcss&color=3FBFF8" alt="tailwindcss" />
-    <img src="https://img.shields.io/badge/-Clerk-black?style=for-the-badge&logoColor=white&logo=clerk&color=7C3AFF" alt="clerk" />
-    <img src="https://img.shields.io/badge/-Typescript-black?style=for-the-badge&logoColor=white&logo=typescript&color=387CC8" alt="typescript" />
-  </div>
+\<div align="center">   \<img src="[https://i.postimg.cc/xnTr6TCb/ResumeAI.png](https://i.postimg.cc/xnTr6TCb/ResumeAI.png)" alt="ResumeAI Project Banner" width="100%" />
 
-  <h2 align="center">ResumeAI</h2>
+&#x20; \<h2>ResumeAI\</h2>
 
-  <div align="center">
-     <b>ResumeAI</b> is designed to make resume creation effortless. With the help of AI, users can generate, update, and customize their resumes, ensuring they stand out to potential employers. The application is secure, user-friendly, and highly customizable.
-  </div>
-  <br />
-  <a href="https://resume-ai-app.vercel.app/"><strong>➥ Visit ResumeAI App</strong></a>
-</div>
+**Build professional resumes with AI assistance.**
 
-## <a name="features">✨ Features</a>
+An AI-powered resume builder that helps users create, customize, analyze, and manage professional resumes.
 
-- **AI-Powered Resume Generation:** Generate a professional resume using AI.
+[View GitHub Repository](https://github.com/Dikshasasane12/ResumeAI)
 
-- **User Authentication:** Secure login and registration with Clerk.
+\</div>
 
-- **Real-Time Preview:** See live updates as you fill out the resume form.
+---
 
-- **Easy Customization:** Edit sections like experience, education, skills, and more.
+## ✨ Features
 
-- **Save and Share:** Save your resume and share a link with potential employers.
+- **AI-Powered Resume Generation:** Generate professional resume content using AI.
+- **User Authentication:** Secure authentication using Clerk.
+- **Real-Time Preview:** View resume changes instantly.
+- **Resume Customization:** Edit personal details, experience, education, skills, and summaries.
+- **Resume Image Upload:** Upload and manage resume profile images.
+- **Resume Analysis:** Analyze resume content and identify improvement opportunities.
+- **Responsive Design:** Access the application across different screen sizes.
+- **Informational Pages:** About, Blog, Contact, Help Center, Privacy Policy, and Terms of Service.
 
-- **Responsiveness:** Ensures the application adapts seamlessly to various screen sizes and devices.
+## 🛠️ Tech Stack
 
-## <a name="tech-stack">⚙️ Tech Stack</a>
+| Category        | Technology                 |
+| --------------- | -------------------------- |
+| Frontend        | Next.js, React, TypeScript |
+| Styling         | Tailwind CSS               |
+| Authentication  | Clerk                      |
+| Database        | MongoDB                    |
+| AI Integration  | Gemini API                 |
+| Package Manager | npm                        |
+| Version Control | Git and GitHub             |
 
-- **Frontend:** Next.js 14
+## 📁 Project Structure
 
-- **Authentication:** Clerk
+```text
+ResumeAI/
+├── app/
+│   ├── (auth)/
+│   ├── about/
+│   ├── blog/
+│   ├── contact/
+│   ├── help-center/
+│   ├── privacy-policy/
+│   ├── resume-analysis/
+│   └── terms-of-service/
+├── components/
+│   ├── common/
+│   └── layout/
+├── lib/
+│   └── actions/
+├── public/
+├── .env.local.example
+├── .gitignore
+├── package.json
+└── README.md
+```
 
-- **AI Integration:** Gemini API
-
-- **Styling:** TailwindCSS
-
-- **Backend:** Node.js
-
-- **Database:** MongoDB
-
-## <a name="quick-start">🚀 Quick Start</a>
-
-Follow these steps to set up the project locally on your machine.
+## 🚀 Getting Started
 
 ### Prerequisites
 
-Make sure you have the following installed on your machine:
+Install the following:
 
+- [Node.js](https://nodejs.org/)
 - [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/en)
-- [npm](https://www.npmjs.com/) (Node Package Manager)
+- npm
 
-### Cloning the Repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Mahmud0808/ResumeAI.git
+git clone https://github.com/Dikshasasane12/ResumeAI.git
 cd ResumeAI
 ```
 
-### Installation
-
-Install the project dependencies using npm:
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-### Set Up Environment Variables
+### 3. Configure environment variables
 
-Create a new file named `.env` in the root of your project and add the following content:
+Create a `.env.local` file in the project root.
+
+Use `.env.local.example` as a reference and configure your own credentials.
+
+Required environment variables include:
 
 ```env
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
@@ -91,36 +104,60 @@ MONGODB_URL=
 
 GEMINI_API_KEY=
 
-BASE_URL=localhost:3000
+BASE_URL=http://localhost:3000
 ```
 
-Replace the placeholder values with your actual credentials. You can obtain these credentials by signing up for the corresponding websites on [Clerk](https://clerk.com/), [MongoDB](https://mongodb.com/) and [Google AI Studio](https://aistudio.google.com/app/apikey). 
+**Important:** Never commit `.env.local` or expose API keys, database passwords, or authentication secrets.
 
-### Running the Project
+Obtain your credentials from:
+
+- [Clerk](https://clerk.com/)
+- [MongoDB Atlas](https://www.mongodb.com/)
+- [Google AI Studio](https://aistudio.google.com/app/apikey)
+
+### 4. Run the development server
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the project.
+Open:
+
+[http://localhost:3000](http://localhost:3000)
+
+## 📦 Available Scripts
+
+| Command         | Description                  |
+| --------------- | ---------------------------- |
+| `npm run dev`   | Start development server     |
+| `npm run build` | Build production application |
+| `npm run start` | Start production server      |
+| `npm run lint`  | Run linting, if configured   |
+
+## 🔐 Security
+
+- Keep API keys in environment variables.
+- Never commit `.env.local`.
+- Use `.env.local.example` only for placeholder values.
+- Keep database credentials private.
 
 ## 🤝 Contributing
 
-Contributions are welcome! Here's how you can contribute:
+Contributions are welcome!
 
-- Fork the repository.
-- Create your feature branch (`git checkout -b feature/AmazingFeature`).
-- Commit your changes (`git commit -m 'Add some AmazingFeature'`).
-- Push to the branch (`git push origin feature/AmazingFeature`).
-- Open a pull request.
+1. Fork the repository.
+2. Create a feature branch.
+3. Commit your changes.
+4. Push your branch.
+5. Submit a pull request.
 
-## 📢 Notice
+## 👩‍💻 Developer
 
-As of February 2025, the website has exceeded its maximum user limit (500 users).
-To continue testing the project, please fork the repository, set up the required environment variables, and run it locally.
+**Diksha Sasane**
 
-## 📬 Contact
+GitHub: [@Dikshasasane12](https://github.com/Dikshasasane12)
 
-Wanna reach out to me? DM me at 👇
+---
 
-Email: mahmudul15-13791@diu.edu.bd
+⭐ If you find ResumeAI useful, consider starring the repository!
+
