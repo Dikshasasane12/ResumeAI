@@ -20,6 +20,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { personalDetailFields } from "@/lib/fields";
+import ResumeImageUpload from "./ResumeImageUpload";
 
 const PersonalDetailsForm = ({ params }: { params: { id: string } }) => {
   const { formData, handleInputChange } = useFormContext();
@@ -76,6 +77,34 @@ const PersonalDetailsForm = ({ params }: { params: { id: string } }) => {
     setIsLoading(false);
   };
 
+  const handleImageTextExtracted = (text: string) => {
+    console.log("Extracted text:", text);
+  };
+
+  const handleImageDataParsed = (parsedData: any) => {
+    // Update form with parsed data
+    Object.keys(parsedData).forEach(key => {
+      if (parsedData[key] && form.getValues(key as any) !== parsedData[key]) {
+        form.setValue(key as any, parsedData[key]);
+        
+        // Also trigger the context update
+        const syntheticEvent = {
+          target: {
+            name: key,
+            value: parsedData[key]
+          }
+        } as React.ChangeEvent<HTMLInputElement>;
+        handleInputChange(syntheticEvent);
+      }
+    });
+
+    toast({
+      title: "Form Updated",
+      description: "Resume data has been extracted and populated in the form. Please review and edit as needed.",
+      className: "bg-white",
+    });
+  };
+
   return (
     <div className="p-5 shadow-lg rounded-lg border-t-primary-700 border-t-4 bg-white">
       <h2 className="text-lg font-semibold leading-none tracking-tight">
@@ -84,6 +113,12 @@ const PersonalDetailsForm = ({ params }: { params: { id: string } }) => {
       <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
         Get started with the basic information
       </p>
+
+      {/* Add the image upload component */}
+      <ResumeImageUpload 
+        onTextExtracted={handleImageTextExtracted}
+        onDataParsed={handleImageDataParsed}
+      />
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSave)}>

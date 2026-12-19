@@ -2,10 +2,20 @@
 
 import { UserButton, useUser } from "@clerk/nextjs";
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
+import { Menu, X, Brain } from "lucide-react";
 
 const Header = () => {
   const user = useUser();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const navLinks = [
+    { href: "/", label: "Home" },
+    { href: "/resume-analysis", label: "Resume Analyzer", icon: Brain },
+    { href: "/about", label: "About" },
+    { href: "/blog", label: "Blog" },
+    { href: "/contact", label: "Contact" },
+  ];
 
   return (
     <header className="sticky top-0 z-50">
@@ -14,9 +24,32 @@ const Header = () => {
           <Link href="/" className="flex items-center">
             <img src="/icons/logo.svg" className="mr-3 h-7 sm:h-9" alt="logo" />
             <span className="self-center text-xl font-bold whitespace-nowrap">
-              ResumeAI
+              ResuMate
             </span>
           </Link>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-6">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="flex items-center text-gray-700 hover:text-primary-700 font-medium transition-colors"
+              >
+                {link.icon && <link.icon className="w-4 h-4 mr-1" />}
+                {link.label}
+              </Link>
+            ))}
+          </div>
+
+          {/* Mobile menu button */}
+          <button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="md:hidden text-gray-700 hover:text-primary-700"
+          >
+            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+
           <div className="flex items-center lg:order-2">
             {user?.isLoaded && !user?.isSignedIn ? (
               <Link
@@ -43,6 +76,23 @@ const Header = () => {
             </Link>
           </div>
         </div>
+
+        {/* Mobile Navigation */}
+        {isMenuOpen && (
+          <div className="md:hidden mt-4 pt-4 border-t border-gray-200">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="flex items-center py-2 text-gray-700 hover:text-primary-700 font-medium transition-colors"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {link.icon && <link.icon className="w-4 h-4 mr-2" />}
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        )}
       </nav>
     </header>
   );
